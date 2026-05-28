@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flaming Hot Fanclub - Revista Digital</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-fire"></i>
+                <span>Flaming Hot Fanclub</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#articulos">Artículos</a></li>
+                <li><a href="#shows">Shows</a></li>
+                <li><a href="#crear">Crear Contenido</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>FLAMING HOT FANCLUB</h1>
+            <p>Tu Revista Digital de Actualidad, Opinión y Entretenimiento</p>
+            <button class="btn btn-primary" onclick="scrollToSection('crear')">Publica Tu Nota</button>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container main-content">
+        <!-- Sección de Artículos -->
+        <section id="articulos" class="articles-section">
+            <div class="section-header">
+                <h2>Últimas Notas</h2>
+                <p>Notas, opiniones y editoriales de nuestra comunidad</p>
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterArticles('todas')">Todas</button>
+                <button class="filter-btn" onclick="filterArticles('noticia')">Noticias</button>
+                <button class="filter-btn" onclick="filterArticles('opinion')">Opiniones</button>
+                <button class="filter-btn" onclick="filterArticles('editorial')">Editoriales</button>
+            </div>
+
+            <div class="articles-grid" id="articlesGrid">
+                <!-- Los artículos se agregarán aquí dinámicamente -->
+            </div>
+        </section>
+
+        <!-- Sección de Shows -->
+        <section id="shows" class="shows-section">
+            <div class="section-header">
+                <h2>Próximos Shows</h2>
+                <p>Eventos imprescindibles que no te puedes perder</p>
+            </div>
+
+            <div class="shows-grid" id="showsGrid">
+                <!-- Los shows se agregarán aquí dinámicamente -->
+            </div>
+        </section>
+
+        <!-- Sección para Crear Contenido -->
+        <section id="crear" class="create-section">
+            <div class="section-header">
+                <h2>Comparte Tu Voz</h2>
+                <p>Publica notas, opiniones y editoriales en Flaming Hot Fanclub</p>
+            </div>
+
+            <div class="form-container">
+                <form id="contentForm" class="content-form">
+                    <div class="form-group">
+                        <label for="title">Título de tu nota *</label>
+                        <input type="text" id="title" name="title" required placeholder="Ej: Mi opinión sobre...">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="author">Autor/a *</label>
+                            <input type="text" id="author" name="author" required placeholder="Tu nombre">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">Categoría *</label>
+                            <select id="category" name="category" required>
+                                <option value="">Selecciona una categoría</option>
+                                <option value="noticia">Noticia</option>
+                                <option value="opinion">Opinión</option>
+                                <option value="editorial">Editorial</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="content">Contenido *</label>
+                        <textarea id="content" name="content" required placeholder="Escribe tu contenido aquí..." rows="8"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="image">Imagen (URL) *</label>
+                        <input type="url" id="image" name="image" required placeholder="https://ejemplo.com/imagen.jpg">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tags">Etiquetas (separadas por comas)</label>
+                        <input type="text" id="tags" name="tags" placeholder="actualidad, opinión, hot">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-large">Publicar Nota</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Sección de Contacto -->
+        <section id="contacto" class="contact-section">
+            <div class="section-header">
+                <h2>Ponte en Contacto</h2>
+                <p>¿Preguntas o sugerencias? Nos encantaría escucharte</p>
+            </div>
+
+            <form class="contact-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="text" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Tu email" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Tu mensaje..." rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Enviar</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Modal para ver artículo completo -->
+    <div id="articleModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalArticleContent"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Flaming Hot Fanclub</h3>
+                    <p>Tu comunidad de actualidad, opinión y entretenimiento</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Redes Sociales</h3>
+                    <div class="social-links">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#articulos">Artículos</a></li>
+                        <li><a href="#shows">Shows</a></li>
+                        <li><a href="#crear">Crear Contenido</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Flaming Hot Fanclub. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
